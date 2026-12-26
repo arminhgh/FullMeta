@@ -53,3 +53,11 @@ test('absorption per layer is plotted by name and older results ask for a new ru
   assert.deepEqual(resultPlot(spectrum, data, view.selection).series, []);
   assert.match(resultExplorerView(spectrum, data, { quantity: 'absorption' }).note, /Run Study/);
 });
+
+test('every result page opens before the first study has run', () => {
+  for (const quantity of ['transmission', 'reflection', 'angle', 'phase', 'balance', 'absorption']) {
+    const view = resultExplorerView(undefined, undefined, { quantity });
+    assert.equal(view.available, false);
+    assert.equal(view.hasResult, false);
+  }
+});

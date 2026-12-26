@@ -697,7 +697,7 @@ export function resultExplorerView(spectrum, result, draft = {}, message = '', r
   if (!note && phasePlot && phaseMode === 'relative' && sample && !sample.phaseReference?.[polarization]) {
     note = 'The background reference is missing. Re-run Study with a custom patterned layer and its background material assigned.';
   }
-  if (!note && ['li','nvf'].includes(spectrum.convolution) && ['transmission', 'reflection'].includes(quantity)) {
+  if (!note && ['li','nvf'].includes(spectrum?.convolution) && ['transmission', 'reflection'].includes(quantity)) {
     note = 'Check Fourier convergence near metal resonances. Compare the power at successive truncation orders.';
   }
   if (!note && quantity === 'absorption') note = !result ? ''
